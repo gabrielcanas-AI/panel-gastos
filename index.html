@@ -183,6 +183,11 @@ function pinta(){
     if(lf.childNodes.length)sf.appendChild(lf);var np=D.fijos.length-faltaF.length;
     if(np)sf.appendChild(boton('mas',E.pagados?'Ocultar los pagados':np===1?'Ver el que ya pagaste':'Ver los '+np+' que ya pagaste','',function(){cambia({pagados:!E.pagados})}))}else sf.appendChild(el('p','lista vacio','Agrega lo que pagas cada mes y te digo qué falta.'));
   pon('Inicio',sf);
+  var deben=D.tarjetas.filter(function(x){return x.usado>0}).sort(function(x,y){return(x.pago||'9').localeCompare(y.pago||'9')});
+  if(deben.length){var ld=el('div','lista');ld.style.marginTop='10px';
+    deben.forEach(function(x){var c=boton('cat','','',function(){irA('Tarjetas')});c.appendChild(el('div','par',null,el('span','',x.n),el('span','n',pesos(x.usado))));
+      if(x.pago)c.appendChild(el('small','','Próximo pago '+corta(x.pago)+', '+en(x.pago)+(x.aprox?'. Confirma el día en la app':'')));ld.appendChild(c)});
+    pon('Inicio',el('section','',null,el('div','tit',null,el('h2','','Tarjetas por pagar')),el('p','sub','Deuda total. Si tienes cuotas, la factura del mes es menor.'),ld))}
   if(D.avisos.length){var a=el('section','avisos'),va=E.todos||D.avisos.length<5?D.avisos:D.avisos.slice(0,3);av=el('div','lista');a.appendChild(el('div','tit',null,el('h2','','Avisos')));va.forEach(function(s){av.appendChild(el('p',s.nivel==='alto'?'alto':'',null,el('span','',s.texto)))});a.appendChild(av);
     if(D.avisos.length>4)a.appendChild(boton('mas',E.todos?'Ver menos':'Ver '+(D.avisos.length-3)+' avisos más','',function(){cambia({todos:!E.todos})}));pon('Inicio',a)}
 
