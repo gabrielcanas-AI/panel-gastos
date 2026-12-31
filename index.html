@@ -244,7 +244,7 @@ function edita(hoja,x){
 }
 function guarda(o,listo){llama('ajustar',o,function(r){if(!r||r.error){listo(r&&r.error||'No se guardó.');return}D=r;listo('');pinta()},function(){listo('No se guardó. Revisa el internet.')})}
 function falla(s){cargando=false;if(D){sinRed=true;pinta();return}raiz.textContent='';nav.hidden=true;raiz.appendChild(el('div','vacio',null,el('p','',s),el('br'),boton('chip','Intentar otra vez','',carga)))}
-function carga(){if(cargando)return;cargando=true;if(D)pinta();
+function carga(){if(cargando)return;if(!hoja){falla('Abre el panel desde el botón del correo.');return}cargando=true;if(D)pinta();
   llama('panel',null,function(r){cargando=false;if(!r||r.error){try{localStorage.removeItem('gastos')}catch(x){}D=null;falla('Este enlace no tiene la clave correcta. Abre el panel desde el botón del correo.');return}
     if(!E.ini||(D&&D.hoy!==r.hoy))E.ini=(D=r,inicio(r.hoy));D=r;ultima=Date.now();if(!dlg.open)pinta()},function(){falla('No se pudo conectar con la hoja. Revisa el internet.')})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!dlg.open&&Date.now()-ultima>6e4)carga()});
